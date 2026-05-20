@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.heimaredis.redis</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/zhangchangyu.19/selfstudy/heimaredis/env/local/redis-6.2.6/bin/redis-server</string>
+    <string>/Users/zhangchangyu.19/selfstudy/heimaredis/env/conf/redis-local-launchd.conf</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>WorkingDirectory</key>
+  <string>/Users/zhangchangyu.19/selfstudy/heimaredis/env/data-local</string>
+  <key>StandardOutPath</key>
+  <string>/Users/zhangchangyu.19/selfstudy/heimaredis/env/run/redis-launchd.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/zhangchangyu.19/selfstudy/heimaredis/env/run/redis-launchd.stderr.log</string>
+</dict>
+</plist>

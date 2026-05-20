@@ -1,0 +1,13 @@
+services:
+  redis:
+    image: redis:7
+    container_name: heimaredis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ../conf/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - redis-data:/data
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+
+volumes:
+  redis-data:

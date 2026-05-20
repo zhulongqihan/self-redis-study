@@ -1,0 +1,25 @@
+.DS_Store
+
+# Runtime data / logs
+env/run/
+env/data-local/
+env/data-samples/
+
+# Local build / upstream sources (too large for git)
+env/local/src/
+env/local/redis-6.2.6/bin/
+
+# Large course packages (GitHub file size limits)
+references/courses/heima-redis/packages/*.zip
+references/courses/heima-redis/materials/**/资料/*.zip
+references/courses/heima-redis/materials/**/代码/*.zip
+references/courses/heima-redis/materials/**/代码/**/*.zip
+
+# Large binaries inside course materials (not suitable for GitHub)
+references/courses/heima-redis/materials/**/*.tar
+references/courses/heima-redis/materials/**/*.exe
+references/courses/heima-redis/materials/**/*.mp4
+
+# Local extracted tools
+resp-2022.2.0.0/
+
