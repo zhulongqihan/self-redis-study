@@ -3,6 +3,7 @@
 ## Curated Notes
 
 - `00-background.md`: 开始命令练习前先建立整体理解
+- `01-java-client.md`: Jedis、SpringDataRedis 与序列化策略的入门总结
 
 ## Primary Material
 
