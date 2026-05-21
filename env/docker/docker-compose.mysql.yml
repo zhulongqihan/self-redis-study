@@ -1,0 +1,20 @@
+# 可选：本机无 MySQL 时用 Docker 起库并导入 hmdp.sql
+# 用法（在仓库根目录）：
+#   docker compose -f env/docker/docker-compose.mysql.yml up -d
+#   docker exec -i heimaredis-mysql mysql -uroot -p123 < projects/sql/hmdp.sql
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: heimaredis-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "123"
+      MYSQL_DATABASE: hmdp
+    volumes:
+      - mysql-data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  mysql-data:

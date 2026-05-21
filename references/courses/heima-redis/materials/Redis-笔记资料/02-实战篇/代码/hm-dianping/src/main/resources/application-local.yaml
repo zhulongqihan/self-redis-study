@@ -1,0 +1,12 @@
+# 本机练习配置（macOS）：在 IDEA 运行配置或 application.yaml 中增加
+# spring.profiles.active: local
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/hmdp?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: 123321

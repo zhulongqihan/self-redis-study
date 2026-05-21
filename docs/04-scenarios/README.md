@@ -9,6 +9,7 @@
 ## Notes (Curated)
 
 - `01-sms-login.md`：短信登录、Session → Redis Token、双拦截器与 Key 设计
+- `../../projects/HMDP-导入说明.md`：黑马点评本机安装、IDEA 启动、`local` profile、接口验证
 
 ## Focus
 

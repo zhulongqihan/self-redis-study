@@ -1,0 +1,12 @@
+[mysqld]
+basedir=/Users/zhangchangyu.19/selfstudy/heimaredis/env/local/mysql-8.0.40
+datadir=/Users/zhangchangyu.19/selfstudy/heimaredis/env/data-local/mysql
+port=3306
+bind-address=127.0.0.1
+socket=/Users/zhangchangyu.19/selfstudy/heimaredis/env/data-local/mysql/mysql.sock
+pid-file=/Users/zhangchangyu.19/selfstudy/heimaredis/env/data-local/mysql/mysql.pid
+lc-messages-dir=/Users/zhangchangyu.19/selfstudy/heimaredis/env/local/mysql-8.0.40/share
+
+[client]
+socket=/Users/zhangchangyu.19/selfstudy/heimaredis/env/data-local/mysql/mysql.sock
+port=3306

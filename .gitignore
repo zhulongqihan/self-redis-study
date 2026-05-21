@@ -8,6 +8,12 @@ env/data-samples/
 # Local build / upstream sources (too large for git)
 env/local/src/
 env/local/redis-6.2.6/bin/
+env/local/mysql-installer/
+env/local/mysql-8.0.40/
+
+# Accidental duplicate / large course bundles under code/
+references/courses/heima-redis/materials/**/代码/hm-dianping 2/
+references/courses/heima-redis/materials/**/资料/nginx-1.18.0/
 
 # Large course packages (GitHub file size limits)
 references/courses/heima-redis/packages/*.zip

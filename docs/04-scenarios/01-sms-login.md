@@ -117,7 +117,8 @@ EXPIRE login:token:{token}   36000min
 ## 6. 与本仓库环境的关系
 
 - 课程项目连的是课件里的 MySQL + Redis；你本机练习 Redis 可用 `127.0.0.1:6379`、密码 `123321`（见 `env/README.md`）。
-- 完整前后端需导入 `hmdp.sql` 与 `hm-dianping` 工程；若只练 Redis 命令，可用 `redis-cli` 模拟：
+- 完整前后端：见 `projects/HMDP-导入说明.md`；SQL 脚本：`projects/sql/hmdp.sql`；工程：`projects/hm-dianping/`。
+- 若只练 Redis 命令，可用 `redis-cli` 模拟：
 
 ```bash
 # 模拟发码
@@ -149,8 +150,25 @@ redis-cli -a 123321 EXPIRE login:token:abc123 3600
 
 ---
 
-## 9. 相关入口
+## 9. 本机跑通 hm-dianping（实操清单）
+
+完整步骤（IDEA、`local` profile、MySQL 安装、启动验证、常见报错）见：
+
+**`projects/HMDP-导入说明.md`**
+
+建议顺序：
+
+1. 安装并导入 `hmdp.sql`（`env/scripts/setup-mysql-hmdp.sh`）
+2. IDEA 打开 `projects/hm-dianping`，JDK 8，**Active profiles = `local`**
+3. 启动后访问 `http://localhost:8081/shop-type/list` 确认有 JSON 数据
+4. 按 §7 用 `curl` 测 `/user/code`、`/user/login`
+5. 对照源码：`UserServiceImpl`、`RefreshTokenInterceptor`、`MvcConfig`、`RedisConstants`
+
+---
+
+## 10. 相关入口
 
 - 课程全文：`references/.../02-实战篇/讲义/Redis实战篇.md` §1
 - 参考代码：`references/.../02-实战篇/代码/hm-dianping/`
+- 本机运行说明：`projects/HMDP-导入说明.md`
 - 练习占位：`projects/02-session-store/README.md`

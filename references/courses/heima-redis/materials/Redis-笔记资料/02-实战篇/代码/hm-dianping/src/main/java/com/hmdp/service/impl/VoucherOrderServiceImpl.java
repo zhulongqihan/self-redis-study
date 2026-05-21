@@ -16,10 +16,12 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.redis.connection.stream.*;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
+import java.util.Arrays;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
@@ -48,6 +50,8 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
     private RedissonClient redissonClient;
     @Resource
     private StringRedisTemplate stringRedisTemplate;
+    @Resource
+    private Environment environment;
 
     private static final DefaultRedisScript<Long> SECKILL_SCRIPT;
 
@@ -60,8 +64,13 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
 
     private static final ExecutorService SECKILL_ORDER_EXECUTOR = Executors.newSingleThreadExecutor();
 
+    /** local 仅学短信登录：不启动秒杀订单消费线程（@Profile 对 @PostConstruct 无效，需显式判断） */
     @PostConstruct
     private void init() {
+        if (Arrays.asList(environment.getActiveProfiles()).contains("local")) {
+            log.info("profile=local，已跳过秒杀订单后台线程");
+            return;
+        }
         SECKILL_ORDER_EXECUTOR.submit(new VoucherOrderHandler());
     }
 
