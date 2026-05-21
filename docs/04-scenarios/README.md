@@ -6,6 +6,10 @@
 - `../../references/courses/heima-redis/materials/Redis-笔记资料/02-实战篇/资料/hm-dianping.zip`
 - `../../references/courses/heima-redis/materials/Redis-笔记资料/02-实战篇/代码/完整实现版代码.zip`
 
+## Notes (Curated)
+
+- `01-sms-login.md`：短信登录、Session → Redis Token、双拦截器与 Key 设计
+
 ## Focus
 
 - 短信登录与共享 session
