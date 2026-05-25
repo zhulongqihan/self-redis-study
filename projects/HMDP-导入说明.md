@@ -196,6 +196,55 @@ curl -X POST "http://127.0.0.1:8081/user/login" \
 
 ---
 
-## 10. 前端（可选）
+## 10. 前端（Mac 对照课件）
 
-课程前端在 `02-实战篇/资料/`；仅学 Redis 短信登录时，用 §6、§7 的后端接口即可。
+课件 Windows 步骤是：复制 `nginx-1.18.0` → `start nginx.exe` → 浏览器访问 `http://127.0.0.1:8080`。
+
+Mac 上 **没有 `nginx.exe`**，用 Homebrew + 本仓库脚本即可，效果相同：
+
+| 课件（Windows） | Mac 做法 |
+|-----------------|----------|
+| 复制 `nginx-1.18.0` 到无中文路径 | 直接用课程目录里的 `html/hmdp`（脚本已写绝对路径） |
+| `start nginx.exe` | `bash env/scripts/nginx-hmdp.sh start` |
+| 访问 `http://127.0.0.1:8080` | 相同 |
+| Chrome 右键「检查」→ 手机模式 | Safari/Chrome：**开发** → **响应式设计模式**（`Cmd+Option+M`） |
+
+### 10.1 先决条件
+
+1. **后端**已在 **8081** 运行（§5，`profile=local`）
+2. 本机已装 Homebrew（你已有：`~/homebrew`）
+
+首次会自动 `brew install nginx`。
+
+### 10.2 启动前端
+
+```bash
+bash /Users/zhangchangyu.19/selfstudy/heimaredis/env/scripts/nginx-hmdp.sh start
+```
+
+浏览器打开：**http://127.0.0.1:8080**
+
+- 静态页面来自：`references/.../资料/nginx-1.18.0/html/hmdp/`
+- 接口 `/api/**` 由 Nginx 转发到 `http://127.0.0.1:8081`（与课件 `nginx.conf` 一致）
+
+停止前端：
+
+```bash
+bash env/scripts/nginx-hmdp.sh stop
+```
+
+### 10.3 课件对照：Chrome 手机模式（Mac）
+
+- **Chrome / Edge**：`Cmd + Option + I` 打开开发者工具 → 工具栏点 **手机/平板图标**（Toggle device toolbar），或 `Cmd + Shift + M`
+- **Safari**：菜单 **开发 → 进入响应式设计模式**（需先在 Safari 设置里勾选「开发」菜单）
+
+### 10.4 常见问题
+
+| 现象 | 处理 |
+|------|------|
+| 8080 打不开 | `bash env/scripts/nginx-hmdp.sh status`；`brew install nginx` 后重试 start |
+| 页面有、接口 502 | 后端未启动或不是 8081；确认 IDEA 里 `Started HmDianPingApplication` |
+| 登录失败 | 后端 `local` profile；Redis/MySQL 正常 |
+| 仅学短信登录 | 可不启前端，用 §7 的 `curl` 即可 |
+
+仅学 Redis 短信登录时，**可不启动前端**，§6、§7 的后端接口足够。

@@ -28,7 +28,7 @@
 - **`GET key`**：读取
 - **`MSET k1 v1 k2 v2 ...`** / **`MGET k1 k2 ...`**：批量写 / 读
 - **`INCR key`** / **`INCRBY key n`**：整数自增
-- **`INCRBYFLOAT key n`**：浮点自增
+- **`INCRBYFLOAT key n`**：浮点自增（必须指定增长步长）
 - **`SETNX key value`**：仅当 key 不存在才写入
 - **`SETEX key seconds value`**：写入并设置 TTL
 

@@ -2,6 +2,7 @@
 
 # Runtime data / logs
 env/run/
+env/conf/nginx-hmdp.generated.conf
 env/data-local/
 env/data-samples/
 
